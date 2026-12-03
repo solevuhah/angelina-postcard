@@ -2,58 +2,90 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#160d1c">
 <title>Для Ангелины ❤️</title>
 <style>
 :root{color-scheme:dark;--pink:#ff8fb5;--cream:#fff1f5}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;font-family:Georgia,"Times New Roman",serif}
-body{min-height:100vh;overflow-x:hidden;color:var(--cream);background:radial-gradient(ellipse at 50% 35%,#48213c 0,#211326 45%,#100b17 100%);display:grid;place-items:center;padding:28px 16px}
+body{
+  min-height:100vh;min-height:100svh;overflow-x:hidden;color:var(--cream);
+  background:radial-gradient(ellipse at 50% 35%,#48213c 0,#211326 45%,#100b17 100%);
+  display:grid;place-items:center;padding:28px 16px;
+}
 body:before,body:after{content:"";position:fixed;inset:-20%;pointer-events:none;background-image:radial-gradient(2px 2px at 20% 30%,#fff9 50%,transparent 60%),radial-gradient(1px 1px at 70% 20%,#ffd9e8 50%,transparent 60%),radial-gradient(2px 2px at 85% 75%,#fff8 50%,transparent 60%),radial-gradient(1px 1px at 35% 80%,#fff8 50%,transparent 60%);background-size:260px 260px;animation:drift 24s linear infinite}
 body:after{opacity:.35;transform:scale(1.4);animation-duration:38s}
 @keyframes drift{to{transform:translate3d(30px,-25px,0)}}
 .sticker-board{
   position:fixed;inset:0;z-index:0;display:grid;
-  grid-template-columns:repeat(8,minmax(0,1fr));
-  grid-template-rows:repeat(7,minmax(0,1fr));
+  grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(7,minmax(0,1fr));
   pointer-events:none;overflow:hidden;opacity:.30;
 }
 .sticker-cell{display:grid;place-items:center;min-width:0;min-height:0}
 .sticker-cell:nth-child(4n+1),.sticker-cell:nth-child(4n+4){background:#fff1f508}
 .sticker-cell img,.sticker-cell video{
-  width:clamp(42px,7vw,88px);height:clamp(42px,7vw,88px);
-  object-fit:contain;filter:drop-shadow(0 2px 5px #0008);
-  animation:stickerFloat 5s ease-in-out infinite alternate;
+  width:clamp(42px,7vw,88px);height:clamp(42px,7vw,88px);object-fit:contain;
+  filter:drop-shadow(0 2px 5px #0008);animation:stickerFloat 5s ease-in-out infinite alternate;
 }
 .sticker-cell:nth-child(3n) img,.sticker-cell:nth-child(3n) video{animation-delay:-2s}
 .sticker-cell:nth-child(2n) img,.sticker-cell:nth-child(2n) video{transform:rotate(8deg)}
 @keyframes stickerFloat{from{translate:0 -4px;rotate:-5deg}to{translate:0 5px;rotate:5deg}}
-.wrap{width:min(900px,100%);text-align:center;position:relative;z-index:1}
+.wrap{width:min(900px,100%);text-align:center;position:relative;z-index:1;margin:auto}
 .kicker{letter-spacing:.28em;text-transform:uppercase;font:11px Arial,sans-serif;color:#eeb6cc;margin-bottom:24px}
 h1{font-size:clamp(34px,7vw,66px);font-weight:normal;line-height:1.05;margin:0 0 14px;text-shadow:0 5px 30px #ff8fb555}
-.sub{font:15px/1.7 Arial,sans-serif;color:#e8cbd8;margin:0 auto 34px;max-width:440px}
-.heart-button{border:0;background:none;color:inherit;cursor:pointer;display:inline-grid;place-items:center;padding:12px;transition:transform .25s}
+.sub{font:15px/1.7 Arial,sans-serif;color:#e8cbd8;margin:0 auto 26px;max-width:440px}
+.heart-button{
+  border:0;background:none;color:inherit;cursor:pointer;display:inline-grid;place-items:center;
+  padding:10px;transition:transform .25s; -webkit-tap-highlight-color:transparent;
+}
 .heart-button:hover{transform:scale(1.06)}
-.heart{width:clamp(130px,24vw,190px);aspect-ratio:1;position:relative;display:grid;place-items:center;filter:drop-shadow(0 12px 28px #ff4e8a66);animation:pulse 1.7s ease-in-out infinite}
-.heart:before{content:"";position:absolute;width:70%;height:70%;background:linear-gradient(145deg,#ffb0c8,#f04f88);transform:rotate(-45deg);border-radius:13px;top:25%;left:15%}
-.heart:after{content:"";position:absolute;width:70%;height:70%;background:linear-gradient(145deg,#ffb0c8,#f04f88);border-radius:50%;top:0;left:0;box-shadow:75px 0 0 -0px #f36b9c}
-.heart span{position:relative;z-index:2;font:bold 16px Arial,sans-serif;color:#fff;text-shadow:0 2px 8px #b52d61;max-width:120px;line-height:1.35}
-@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+.heart-button:focus-visible{outline:2px solid #ffb0c8;outline-offset:7px;border-radius:18px}
+.heart-video{
+  display:block;width:clamp(145px,27vw,210px);height:clamp(145px,27vw,210px);
+  object-fit:contain;filter:drop-shadow(0 12px 24px #ff8fb555);
+}
 .hint{font:12px Arial,sans-serif;color:#d6a9bd;letter-spacing:.08em;margin-top:8px}
 .reveal{display:none;opacity:0;transform:translateY(18px)}
 .reveal.show{display:block;animation:appear .9s ease forwards}
 @keyframes appear{to{opacity:1;transform:translateY(0)}}
 .message{font-size:clamp(35px,7vw,64px);font-weight:normal;margin:4px 0 12px;text-shadow:0 5px 28px #ff75a955}
 .message span{color:#ff9fbd}
-.caption{font:14px Arial,sans-serif;color:#edc8d7;margin:0 0 28px}
+.caption{font:14px/1.6 Arial,sans-serif;color:#edc8d7;margin:0 0 28px}
 .gallery{display:flex;align-items:center;justify-content:center;gap:clamp(12px,3vw,28px);flex-wrap:wrap}
-.photo{width:min(40%,310px);min-width:135px;max-height:370px;object-fit:contain;border:1px solid #ffd5e855;border-radius:22px;padding:7px;background:#fff1f50d;box-shadow:0 15px 45px #08050d88}
+.photo{
+  width:min(40%,310px);min-width:135px;max-height:370px;object-fit:contain;
+  border:1px solid #ffd5e855;border-radius:22px;padding:7px;background:#fff1f50d;
+  box-shadow:0 15px 45px #08050d88;
+}
 video.photo{background:#fff1f50d}
-.music{margin:26px auto 0;display:inline-flex;align-items:center;gap:9px;font:12px Arial,sans-serif;color:#eac1d2;background:#ffffff0b;border:1px solid #ffffff20;border-radius:99px;padding:10px 16px}
-.music i{width:7px;height:7px;background:#ff8fb5;border-radius:50%;box-shadow:0 0 12px #ff8fb5}
+.music{margin:26px auto 0;display:inline-flex;align-items:center;gap:9px;font:12px Arial,sans-serif;color:#eac1d2;background:#ffffff0b;border:1px solid #ffffff20;border-radius:99px;padding:10px 16px;max-width:100%}
+.music i{flex:0 0 7px;width:7px;height:7px;background:#ff8fb5;border-radius:50%;box-shadow:0 0 12px #ff8fb5}
 .footer{font:11px Arial,sans-serif;color:#a98296;margin-top:28px}
-@media(max-width:480px){.photo{width:44%;min-width:120px;border-radius:16px;padding:5px}.gallery{gap:10px}.sub{font-size:14px}}
+@media(max-width:600px){
+  body{padding:24px 14px;padding-top:max(24px,env(safe-area-inset-top));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+  .sticker-board{grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(9,minmax(0,1fr));opacity:.22}
+  .sticker-cell img,.sticker-cell video{width:clamp(38px,10vw,62px);height:clamp(38px,10vw,62px)}
+  .kicker{font-size:10px;letter-spacing:.2em;margin-bottom:18px}
+  h1{font-size:clamp(34px,10vw,52px)}
+  .sub{font-size:14px;margin-bottom:20px}
+  .heart-video{width:clamp(150px,46vw,190px);height:clamp(150px,46vw,190px)}
+  .message{font-size:clamp(34px,9vw,48px)}
+  .caption{font-size:13px;margin-bottom:20px}
+  .gallery{gap:10px;flex-wrap:nowrap}
+  .photo{width:calc(50% - 5px);min-width:0;max-height:36svh;padding:5px;border-radius:15px}
+  .music{margin-top:20px;font-size:11px;padding:9px 12px}
+  .footer{margin-top:20px}
+}
+@media(max-width:360px){
+  body{padding-left:10px;padding-right:10px}
+  .photo{max-height:32svh}
+  .message{font-size:32px}
+  .music{font-size:10px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}
+}
 </style>
 </head>
 <body>
@@ -64,9 +96,9 @@ video.photo{background:#fff1f50d}
     <h1>Для Ангелины</h1>
     <p class="sub">Тута кое чо прикольное<br>Нажми на сердечко ❤️</p>
     <button class="heart-button" id="open" aria-label="Открыть открытку">
-      <span class="heart"><span>Жми! Жми!<br>Жми!</span></span>
+      <video class="heart-video" src="heart-button.webm" autoplay loop muted playsinline preload="auto" aria-hidden="true"></video>
     </button>
-    <div class="hint">✦ нажми на сердечко ✦</div>
+    <div class="hint">✦ Жми! Жми! Жми! ✦</div>
   </section>
 
   <section class="reveal" id="reveal" aria-live="polite">
@@ -75,7 +107,7 @@ video.photo{background:#fff1f50d}
     <p class="caption">Ты - смысл моей жизни, я очень тя люблю ❤️ </p>
     <div class="gallery">
       <img class="photo" src="sticker.webp" alt="Иллюстрация для Ангелины">
-      <video class="photo" src="sticker.webm" autoplay loop muted playsinline aria-label="Анимированная открытка"></video>
+      <video class="photo" src="sticker.webm" autoplay loop muted playsinline preload="auto" aria-label="Анимированная открытка"></video>
     </div>
     <div class="music"><i></i> Hollywood Highway — Fortuna 812</div>
     <div class="footer">с любовью, только для тебя ✦</div>
@@ -90,7 +122,7 @@ const stickerAssets=[
   ['sticker-heart.webp','img'],
   ['sticker-flower.webm','video']
 ];
-for(let i=0;i<56;i++){
+for(let i=0;i<45;i++){
   const cell=document.createElement('div');
   cell.className='sticker-cell';
   const [src,type]=stickerAssets[i%stickerAssets.length];
@@ -98,9 +130,7 @@ for(let i=0;i<56;i++){
   sticker.src=src;
   if(type==='video'){
     sticker.autoplay=true;sticker.loop=true;sticker.muted=true;sticker.playsInline=true;
-  }else{
-    sticker.alt='';
-  }
+  }else{sticker.alt='';}
   cell.appendChild(sticker);
   board.appendChild(cell);
 }
